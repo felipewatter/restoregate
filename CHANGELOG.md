@@ -4,7 +4,11 @@ Adota a estrutura do [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/)
 
 ## [Unreleased]
 
-Sem alterações pendentes planejadas para a versão inicial.
+Sem alterações pendentes.
+
+## [0.1.1] — 2026-12-03
+
+- Atualiza a documentação bilíngue e sincroniza a versão com a publicação no GitHub.
 
 ## [0.1.0] — pré-publicação
 

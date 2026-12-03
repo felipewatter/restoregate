@@ -1,4 +1,4 @@
-name: Bootstrap Release v0.1.0 (CI-gated)
+name: Maintenance Release v0.1.1 (CI-gated)
 on:
   workflow_run:
     workflows: [CI]
@@ -8,24 +8,26 @@ permissions:
   contents: write
   actions: read
 concurrency:
-  group: restoregate-bootstrap-v0.1.0
+  group: restoregate-bootstrap-v0.1.1
   cancel-in-progress: false
 jobs:
   publish:
     if: >-
       github.event.workflow_run.conclusion == 'success' &&
       github.event.workflow_run.event == 'push' &&
-      github.event.workflow_run.head_branch == 'main'
+      github.event.workflow_run.head_branch == 'main' &&
+      github.event.workflow_run.head_repository.full_name == github.repository &&
+      github.repository == 'felipewatter/restoregate'
     runs-on: ubuntu-latest
     steps:
-      - name: Skip if v0.1.0 has already been published
+      - name: Skip if v0.1.1 has already been published
         id: existing
         env:
           GH_TOKEN: ${{ github.token }}
         shell: bash
         run: |
           set -euo pipefail
-          if gh release view 'v0.1.0' --repo "$GITHUB_REPOSITORY" >/dev/null 2>&1; then
+          if gh release view 'v0.1.1' --repo "$GITHUB_REPOSITORY" >/dev/null 2>&1; then
             echo 'skip=true' >> "$GITHUB_OUTPUT"
             echo 'Release already exists. No-op.'
           else
@@ -58,7 +60,7 @@ jobs:
           RUN_RESULT="$(gh api "repos/$GITHUB_REPOSITORY/actions/runs/$VERIFIED_RUN_ID" --jq '.conclusion')"
           test "$RUN_SHA" = "$VERIFIED_SHA" && test "$RUN_RESULT" = 'success'
           PACKAGE_VERSION="$(PYTHONPATH=src python -c 'from restoregate import __version__; print(__version__)')"
-          test "$PACKAGE_VERSION" = '0.1.0' || { echo 'Wrong package version'; exit 1; }
+          test "$PACKAGE_VERSION" = '0.1.1' || { echo 'Wrong package version'; exit 1; }
           python -m compileall -q src tests
           python -m unittest discover -s tests -q
       - name: Create archive, verify tag and publish release
@@ -70,18 +72,19 @@ jobs:
         run: |
           set -euo pipefail
           TAG_SHA=""
-          if gh api "repos/$GITHUB_REPOSITORY/git/ref/tags/v0.1.0" --silent >/dev/null 2>&1; then
-            TAG_SHA="$(gh api "repos/$GITHUB_REPOSITORY/git/ref/tags/v0.1.0" --jq '.object.sha')"
+          if gh api "repos/$GITHUB_REPOSITORY/git/ref/tags/v0.1.1" --silent >/dev/null 2>&1; then
+            TAG_SHA="$(gh api "repos/$GITHUB_REPOSITORY/git/ref/tags/v0.1.1" --jq '.object.sha')"
           fi
           if [[ -n "$TAG_SHA" && "$TAG_SHA" != "$VERIFIED_SHA" ]]; then
             echo 'Tag collision: existing tag points to different commit'; exit 1
           fi
           mkdir -p dist
-          git archive --format=zip --prefix=restoregate/ HEAD > dist/restoregate-v0.1.0.zip
-          (cd dist && sha256sum restoregate-v0.1.0.zip > restoregate-v0.1.0.zip.sha256)
-          gh release create 'v0.1.0' \
-            dist/restoregate-v0.1.0.zip \
-            dist/restoregate-v0.1.0.zip.sha256 \
+          git archive --format=zip --prefix=restoregate/ HEAD > dist/restoregate-v0.1.1.zip
+          (cd dist && sha256sum restoregate-v0.1.1.zip > restoregate-v0.1.1.zip.sha256)
+          test "$(gh api "repos/$GITHUB_REPOSITORY/git/ref/heads/main" --jq '.object.sha')" = "$VERIFIED_SHA"
+          gh release create 'v0.1.1' \
+            dist/restoregate-v0.1.1.zip \
+            dist/restoregate-v0.1.1.zip.sha256 \
             --target "$VERIFIED_SHA" \
-            --title 'RestoreGate v0.1.0' \
+            --title 'RestoreGate v0.1.1' \
             --notes-file RELEASE_NOTES.md
