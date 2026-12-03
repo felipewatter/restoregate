@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "restoregate"
-version = "0.1.0"
+version = "0.1.1"
 description = "Offline backup-archive recoverability gate with safe restore drills and machine-readable evidence"
 readme = "README.md"
 requires-python = ">=3.10"
