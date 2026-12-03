@@ -2,7 +2,7 @@
 
 **RestoreGate** is an offline, dependency-free Python CLI that inspects ZIP/TAR backup archives for structural and recovery risks. Unlike a backup scheduler, RestoreGate provides an independent **recoverability gate**: bounded stream reads, dangerous-path rejection, duplicate and case-collision detection, and an optional isolated restore/readback drill.
 
-**Status:** v0.1.0; remote CI and releases are not claimed until actually run and published.
+**Status:** experimental public project. See the CI badge and [GitHub releases](https://github.com/felipewatter/restoregate/releases) for the current remote status.
 
 ## Core CLI
 
@@ -19,7 +19,7 @@ Supports ZIP, TAR, TAR.GZ, TAR.BZ2 and TAR.XZ. Policies cover archive size, per-
 
 Security boundaries: no malware scan, encrypted archive support, database transactional validation, encryption, cryptographic attestation, RTO/RPO test, or protection against a hostile source host. Some metadata fields (such as `mtime`) are not authenticated; isolation and resource quotas should be supplied externally for untrusted archives.
 
-Tests: `python -m unittest discover -s tests -v`. GitHub Actions is configured to test Python 3.10–3.13 on Linux, Windows and macOS, but its actual result must be verified after publishing.
+Tests: `python -m unittest discover -s tests -v`. GitHub Actions is configured to test Python 3.10–3.13 on Linux, Windows and macOS, and its actual result can be verified in GitHub Actions.
 
 For complete implementation detail, constraints, policy keys, architecture, references and contribution instructions, consult the [Portuguese README](README.md), [threat model](docs/THREAT_MODEL.md), [security policy](SECURITY.md) and [license](LICENSE).
 
