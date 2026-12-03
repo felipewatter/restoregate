@@ -7,7 +7,7 @@
 
 **RestoreGate** é um mecanismo de verificação **offline** de prontidão para recuperação de arquivos de backup. Em vez de apenas confirmar que um ZIP ou TAR existe, ele verifica sua estrutura, lê seus conteúdos sob limites de recursos, identifica sinais de risco e, sob comando explícito, executa um **restore drill** isolado: restaura os arquivos em um diretório temporário, relê cada arquivo e compara o SHA-256 com o conteúdo previamente inspecionado.
 
-> **Estado:** v0.1.0 — implementação inicial. O selo de CI acima só refletirá execuções reais **depois da publicação e da execução do GitHub Actions**; nenhum resultado remoto é presumido.
+> **Estado:** implementação experimental publicada. Consulte o selo de CI e as [releases](https://github.com/felipewatter/restoregate/releases) para verificar o estado remoto.
 
 [English documentation](README.en.md) · [Arquitetura](docs/ARCHITECTURE.md) · [Validação local](docs/VALIDATION.md) · [Modelo de ameaças](docs/THREAT_MODEL.md) · [Política de segurança](SECURITY.md) · [Histórico](CHANGELOG.md)
 
